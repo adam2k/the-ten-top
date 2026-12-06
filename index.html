@@ -12,7 +12,11 @@
   <meta property="og:url" content="https://thetentop.com">
   <meta property="og:type" content="website">
   <title>The Ten Top | New American Restaurant in Norfolk, VA</title>
-  <link rel="preload" as="image" href="images/ten-top-background.jpg" fetchpriority="high">
+  <link rel="canonical" href="https://thetentop.com/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" as="image" href="images/ten-top-background.webp" type="image/webp" media="(min-width: 481px)" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Doppio+One&family=Righteous&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -212,11 +216,18 @@ address {
 }
 
 /* ── Instagram feed section ── */
+#wrapper {
+  container-type: inline-size;
+}
+
 .feed {
   display: block;
   margin: auto;
   width: auto;
   overflow: hidden;
+  /* Reserve the embed's final height (about 0.67 x width + 200px) so the
+     footer does not jump when Instagram swaps in its iframe */
+  min-height: calc(67cqi + 200px);
 }
 
 /* ── Menus nav ── */
@@ -263,7 +274,7 @@ img {
 footer {
   background: #5dc9d3;
   font-family: Arial, Helvetica, sans-serif;
-  color: white;
+  color: #0d0d0d;
   font-size: 0.75em;
   font-weight: normal;
   padding: 8px 3%;
@@ -287,11 +298,11 @@ footer address {
 
 footer a {
   text-decoration: none;
-  color: white;
+  color: inherit;
 }
 
 footer a:hover {
-  color: #eeeeee;
+  text-decoration: underline;
 }
 
 #visit-us {
@@ -344,7 +355,8 @@ footer a:hover {
 
   footer {
     background-color: transparent;
-    font-size: 0.3em;
+    color: white;
+    font-size: 0.75em;
     font-weight: normal;
     width: auto;
     margin: 0 auto 1rem;
@@ -356,14 +368,6 @@ footer a:hover {
     text-align: center;
   }
 
-  footer a {
-    text-decoration: none;
-    color: white;
-  }
-
-  footer a:hover {
-    color: #eeeeee;
-  }
 }
   </style>
 </head>
@@ -532,17 +536,32 @@ footer a:hover {
 
   <footer>
     <div id="footer-title">
-      <span id="rights-reserved">The Ten Top &copy;2026 All rights reserved.</span>
+      <span id="rights-reserved">The Ten Top &copy;<span id="copyright-year">2026</span> All rights reserved.</span>
       | <span id="visit-us">Visit us on <a href="https://www.yelp.com/biz/the-ten-top-norfolk" target="_blank" rel="noopener noreferrer">Yelp</a></span>
     </div>
     <address>748 Shirley Ave Norfolk, VA 23517 | <a href="tel:+17576225422">757-622-5422</a></address>
   </footer>
+
+  <!-- Keep the footer copyright year current -->
+  <script>
+  document.getElementById('copyright-year').textContent = new Date().getFullYear();
+  </script>
 
   <!-- Load Instagram embed only when feed scrolls near the viewport -->
   <script>
   (function () {
     var feed = document.querySelector('.feed');
     if (!feed) return;
+    // Instagram's iframe ships without a title; give it one for screen readers
+    if ('MutationObserver' in window) {
+      new MutationObserver(function (mutations, obs) {
+        var frame = feed.querySelector('iframe');
+        if (frame) {
+          frame.title = 'Instagram feed from The Ten Top';
+          obs.disconnect();
+        }
+      }).observe(feed, { childList: true, subtree: true });
+    }
     function loadEmbed() {
       var s = document.createElement('script');
       s.async = true;
@@ -616,12 +635,7 @@ footer a:hover {
         "name": "Catering Menu",
         "url": "https://thetentop.com/menus/catering.pdf"
       }
-    ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": 4.5,
-      "reviewCount": 500
-    }
+    ]
   }
   </script>
 </body>
