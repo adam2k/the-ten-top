@@ -82,6 +82,7 @@ body {
   max-width: 825px;
   margin: 0 auto;
   background-color: #5ec8d5;
+  background-image: url(images/ten-top-background.jpg);
   background-image: image-set(
     url(images/ten-top-background.webp) type("image/webp"),
     url(images/ten-top-background.jpg) type("image/jpeg")
@@ -297,12 +298,18 @@ footer address {
 }
 
 footer a {
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
   color: inherit;
 }
 
 footer a:hover {
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* The default teal focus ring vanishes on the teal footer */
+footer :focus-visible {
+  outline-color: #0d0d0d;
 }
 
 #visit-us {
@@ -366,6 +373,11 @@ footer a:hover {
   footer address {
     padding: 0;
     text-align: center;
+  }
+
+  /* Footer is transparent over black here, so the teal ring shows again */
+  footer :focus-visible {
+    outline-color: #5dc9d3;
   }
 
 }
